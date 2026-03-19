@@ -1,31 +1,38 @@
-# Analyse des Offres d'Emploi LinkedIn avec Snowflake
+# 🚀 LinkedIn Job Offers Analysis with Snowflake
 
-## Objectif
-Analyser les offres d’emploi LinkedIn à partir de données CSV et JSON en utilisant Snowflake et Streamlit.
+<p align="center">
+  Data Engineering Project · Snowflake · SQL · Streamlit
+</p>
 
-## Architecture
-S3 → Snowflake Stage → RAW → MART → Streamlit
+---
 
-## Étapes
-1. Création base et stage
-2. Chargement données (COPY INTO)
-3. Transformation JSON + nettoyage
-4. Création vues analytiques
-5. Visualisation avec Streamlit
+## 📌 Project Overview
 
-## Analyses
-- Top 10 titres par industrie
-- Top salaires
-- Répartition taille entreprise
-- Répartition secteur
-- Répartition type emploi
+This project focuses on analyzing LinkedIn job postings using **Snowflake** as the data warehouse and **Streamlit** for visualization.
 
-## Difficultés
-- jointure company_name vs name
-- normalisation des salaires
-- parsing JSON
+The goal is to build a complete data pipeline:
+> **Data Ingestion → Transformation → Analysis → Visualization**
 
-## Outils
-- Snowflake
-- SQL
-- Streamlit
+The dataset includes multiple CSV and JSON files containing information about:
+- Job postings  
+- Companies  
+- Industries  
+- Skills  
+- Employee statistics  
+
+---
+
+## 🏗️ Architecture
+
+```text
+S3 Bucket (CSV / JSON)
+        ↓
+Snowflake External Stage
+        ↓
+RAW Schema (raw data)
+        ↓
+MART Schema (cleaned data)
+        ↓
+SQL Analytics
+        ↓
+Streamlit Dashboard
